@@ -1,0 +1,103 @@
+.login-screen {
+  min-height: 100vh;
+  box-sizing: border-box;
+  background: #000;
+  color: #f2f0e8;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 48px 20px 28px;
+}
+
+.login-entry {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.login-title {
+  margin: 0;
+  font-family: "Noto Serif Display", Didot, "Bodoni MT", serif;
+  font-size: 26px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: #f4f1e8;
+}
+
+.login-mark {
+  margin: 0;
+  font-family: "Liberation Mono", "DejaVu Sans Mono", ui-monospace, monospace;
+  font-size: 3px;
+  line-height: 1;
+  letter-spacing: 0;
+  color: #f4f1e8;
+  user-select: none;
+}
+
+.login-form {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: end;
+  gap: 16px 22px;
+  margin: 0;
+}
+
+.login-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: #8d8b82;
+  font: 11px/1 "Liberation Mono", ui-monospace, monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.login-form input {
+  width: 200px;
+  margin: 0;
+  padding: 8px 0;
+  appearance: none;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid #3a3a3a;
+  border-radius: 0;
+  box-shadow: none;
+  color: #f4f1e8;
+  font: 15px/1.4 "Liberation Mono", ui-monospace, monospace;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.login-form input:focus {
+  outline: none;
+  border-bottom-color: #d07a59;
+  box-shadow: none;
+}
+
+.login-form button {
+  background: transparent;
+  color: #d07a59;
+  border: 1px solid #d07a59;
+  border-radius: 0;
+  padding: 10px 16px;
+  font: 12px/1 "Liberation Mono", ui-monospace, monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.login-form button:focus-visible {
+  outline: 2px solid #d07a59;
+  outline-offset: 3px;
+}
+
+.login-error {
+  flex-basis: 100%;
+  margin: 0;
+  text-align: center;
+  color: #dc8178;
+  font: 12px/1.4 "Liberation Mono", ui-monospace, monospace;
+}

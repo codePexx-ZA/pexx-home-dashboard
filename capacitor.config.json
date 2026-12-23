@@ -1,0 +1,16 @@
+{
+  "appId": "com.pexxindustries.mobile",
+  "appName": "Pexx Industries",
+  "webDir": "dist",
+  "backgroundColor": "#000000",
+  "android": {
+    "allowMixedContent": false,
+    "webContentsDebuggingEnabled": false
+  },
+  "plugins": {
+    "CapacitorHttp": {
+      "enabled": true
+    }
+  },
+  "loggingBehavior": "none"
+}

@@ -1,0 +1,97 @@
+/* Landscape phone layout. Loaded after App.css, so these rules win.
+   The page is laid out 1440 CSS px wide and scaled to the 2408 x 1080 screen
+   (about 1440 x 646 CSS px). 1 CSS px is about 0.6 dp, so touch targets are
+   kept at 48 CSS px or more. App.css's "QHD desktop" sizes also match this
+   screen (1.5dppx and 1400px+), so the sizes below replace them. */
+
+html, body { overscroll-behavior: none; -webkit-tap-highlight-color: transparent; }
+body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+input, textarea { -webkit-user-select: text; user-select: text; }
+
+/* ---------- Shell: sidebar and content, no desktop title strip or top bar ---------- */
+.app-shell { padding-top: 0; min-height: 100vh; }
+.sidebar {
+  top: 0; height: 100vh; min-height: 100vh;
+  width: calc(224px + env(safe-area-inset-left, 0px));
+  padding-left: env(safe-area-inset-left, 0px);
+  box-sizing: border-box;
+}
+.main-column { min-height: 100vh; padding-right: env(safe-area-inset-right, 0px); }
+
+.brand { height: auto; min-height: 76px; padding: 14px 16px; gap: 10px; }
+.brand-mark { width: 36px; height: 36px; flex: none; }
+.brand > div { min-width: 0; }
+.brand strong { font-size: 16px; line-height: 1.15; white-space: nowrap; }
+.brand small { display: block; font-size: 9px; letter-spacing: 1.4px; margin-top: 4px; white-space: nowrap; }
+
+.sidebar-section { display: flex; flex-direction: column; gap: 8px; padding: 16px 12px; }
+.nav-item { min-height: 58px; padding: 0 16px; gap: 14px; border-radius: 10px; font-size: 17px; }
+.nav-item:hover { background: transparent; color: #b5b4a9; }
+.nav-item.active, .nav-item.active:hover { background: #292b25; color: #e18a68; }
+
+.sidebar-bottom { margin-top: auto; padding: 16px 18px 20px; border-top: 1px solid #34382f; }
+.sidebar-clock { display: grid; gap: 4px; }
+.sidebar-clock strong { font: 600 44px/1 system-ui, sans-serif; letter-spacing: -1px; color: var(--text-primary); font-variant-numeric: tabular-nums; }
+.sidebar-clock span { font-size: 14px; color: var(--text-secondary); }
+.sidebar-clock small { display: flex; align-items: center; gap: 7px; margin-top: 8px; font-size: 12px; color: var(--warning); }
+.sidebar-clock small i { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.sidebar-clock small.is-live { color: var(--success); }
+
+.content { max-width: none; padding: 18px 22px 20px; }
+
+/* ---------- Page header: one compact row ---------- */
+.page-intro { margin-bottom: 14px; align-items: center; gap: 16px; }
+.page-intro .eyebrow { display: none; }
+.page-intro h1 { font-size: 27px; margin: 0 0 3px; }
+.page-intro p { font-size: 13px; margin: 0; }
+.sample-pill { padding: 10px 14px; font-size: 12px; }
+
+/* ---------- Touch targets ---------- */
+
+ .secondary-button { min-height: 48px; padding: 0 18px; font-size: 14px; }
+
+.section-action-link { min-height: 44px; }
+
+/* ---------- Cards ---------- */
+.metric-card { min-height: 0; padding: 14px 16px; justify-content: flex-start; gap: 10px; }
+.metric-label { font-size: 12px; }
+.metric-value { font-size: 24px; }
+.metric-detail { font-size: 12px; }
+.metrics { gap: 12px; margin-bottom: 12px; }
+.data-card { padding: 16px 18px; margin-bottom: 12px; }
+.section-title { margin-bottom: 10px; }
+.section-title h2 { font-size: 18px; }
+
+/* ---------- Overview: a landscape glance ---------- */
+/* The sidebar already says Overview, so the title row goes; the Live pill sits at the
+   right end of the summary line instead. */
+/* Overview's content padding is tighter than other pages so the whole glance fits 646 px. */
+.content:has(.overview-hero) { padding-top: 10px; padding-bottom: 10px; }
+.overview-hero { position: relative; padding: 10px 16px; margin-bottom: 10px; }
+.overview-hero .page-intro { position: absolute; top: 10px; right: 16px; margin: 0; z-index: 2; }
+.overview-hero .page-intro > div:first-child { display: none; }
+.overview-hero .sample-pill { padding: 0 12px; height: 38px; display: inline-flex; align-items: center; }
+.overview-summary { margin: 0 170px 8px 0; padding: 0 12px; min-height: 38px; display: flex; align-items: center; font-size: 15px; }
+.overview-hero .metric-card { min-height: 0; padding: 6px 14px; gap: 2px; }
+.overview-hero .metric-value { font-size: 22px; }
+/* Machines side by side, Network, Services and Pi-hole underneath. */
+.overview-bento {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-areas: "server laptop desktop" "network services pihole";
+  gap: 10px; margin-bottom: 0;
+}
+.overview-bento .bento-tile { padding: 12px 16px; }
+.overview-bento .section-title { margin-bottom: 2px; }
+.overview-bento .section-title .eyebrow { font-size: 10px; }
+.overview-bento .section-title h2 { font-size: 17px; margin-top: 2px; }
+.overview-bento .service-row, .overview-bento .resource, .overview-bento .machine-card .resource { margin: 0; padding: 6px 0; }
+.resource > div:first-child, .resource strong, .service-copy strong, .service-copy span { font-size: 14px; line-height: 1.3; }
+/* Readings fit one line in the narrower machine columns. */
+.overview-bento .machine-card .resource strong { font-size: 13px; letter-spacing: -0.3px; }
+/* The most-blocked domain can be long: keep it on one line. */
+.pihole-card .resource strong { white-space: nowrap !important; overflow: hidden; text-overflow: ellipsis; max-width: 70%; }
+.overview-bento .pihole-card .resource { padding: 5px 0; }
+.pihole-card .resource > span { white-space: nowrap; }
+
+/* Cards are not buttons: no hover lift left behind after a tap. */
+.metric-card:hover, .data-card:hover, .overview-bento .bento-tile:hover { transform: none; }

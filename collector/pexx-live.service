@@ -1,0 +1,11 @@
+[Unit]
+Description=Collect server and LAN readings for Pexx Industries
+
+[Service]
+EnvironmentFile=%h/.config/pexx-industries/collector.env
+ExecStart=%h/.local/bin/pexx-live
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=default.target

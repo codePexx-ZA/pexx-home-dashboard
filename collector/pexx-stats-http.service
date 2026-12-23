@@ -1,0 +1,12 @@
+[Unit]
+Description=Serve Pexx Industries live readings to the Pexx phone app (LAN, read-only, token)
+After=network-online.target
+
+[Service]
+EnvironmentFile=%h/.config/pexx-industries/collector.env
+ExecStart=%h/.local/bin/pexx-stats-http
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target
